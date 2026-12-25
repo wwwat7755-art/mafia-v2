@@ -14,7 +14,9 @@ jobs:
           channel: stable
       - name: Extract and build APK
         run: |
-          mkdir app_src && unzip -o mafia_friends_complete.zip -d app_src
+          ZIP_FILE=$(ls -t *.zip | head -n 1)
+          echo "Using zip file: $ZIP_FILE"
+          mkdir -p app_src && unzip -o "$ZIP_FILE" -d app_src
           cd app_src
           cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
           cp -r android/app/src/main/res /tmp/res_backup
